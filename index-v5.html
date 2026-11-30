@@ -586,7 +586,7 @@ ul.wlColores small{display:block;color:#9ea3ac;font-size:10.5px;letter-spacing:.
 .tlAcc{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:12px}
 .tlAcc a{color:#ffb347}
 .tlAcc a.wa{padding:6px 13px;border-radius:99px;background:#17a673;color:#04140d;font-weight:700;text-decoration:none}
-@media (max-width:760px){ #shopsDlg .wlCard{height:auto;max-height:100%;padding:20px 16px 16px} .tlCuerpo{display:flex;flex-direction:column;flex:none} #tlMapa{height:38vh;min-height:230px;flex:none} #tlLista{overflow:visible} .tlFiltros select{flex:1 1 140px} }
+@media (max-width:760px){ #shopsDlg .wlCard{height:auto;max-height:100%;padding:20px 16px 16px} .tlCuerpo{display:flex;flex-direction:column;flex:none} #tlMapa{height:38vh;min-height:230px;flex:none} #tlLista{overflow:visible} .tlFiltros select{flex:1 1 140px} #tlCiudad,#tlServicio{flex-basis:100%} }
 
 /* ---------- v4: mini ventanas de ayuda sobre los botones ---------- */
 #hint{position:fixed;z-index:40;width:min(290px,calc(100vw - 24px));padding:14px 16px 12px;border-radius:18px;background:#202329;border:1px solid #f39b21;box-shadow:0 18px 44px rgba(0,0,0,.6);color:#f1f2f4;font:500 13px/1.55 var(--fb);text-align:left}
@@ -867,7 +867,7 @@ ul.wlColores small{display:block;color:#9ea3ac;font-size:10.5px;letter-spacing:.
         <dt>Pintura al agua, esmalte y tinte</dt><dd>La pintura al agua se diluye con agua y cubre la veta; el esmalte también la cubre y suele diluirse con disolvente; el tinte da color y deja ver la veta.</dd>
         <dt>Kerf</dt><dd>La franja de material que se pierde al cortar. Si no la conoces, deja el valor que viene.</dd>
         <dt>DXF y SVG</dt><dd>Tipos de archivo con el dibujo de las piezas, para la máquina de corte.</dd>
-        <dt>Planos y fabricación</dt><dd>En SAMBLE LAB pagas los planos. El material y el corte se pagan aparte al taller; la aplicación te muestra un valor aproximado.</dd>
+        <dt>Planos y fabricación</dt><dd>En SAMBLE LAB pagas los planos. El material y el corte se pagan aparte al taller; la aplicación te muestra un valor aproximado, con una ganancia provisional del taller. El armado lo haces tú.</dd>
         <dt>Variante</dt><dd>Un juego de medidas que guardas para volver a usarlo.</dd>
         <dt>AR (realidad aumentada)</dt><dd>El modelo dibujado encima de lo que ve tu cámara.</dd>
       </dl>
@@ -893,104 +893,268 @@ ul.wlColores small{display:block;color:#9ea3ac;font-size:10.5px;letter-spacing:.
   <div class="wlCard"><button type="button" class="dx" aria-label="Cerrar">✕</button><div id="cartBody"></div></div>
 </div>
 
-<!-- v4: talleres aliados potenciales. Copia del mapa eFe_design(lab) del equipo (efe-design.web.app/portal/proveedores), 26-nov-2026.
-     Un taller por línea: nombre~dirección~ciudad~latitud~longitud~servicio (L láser, R router CNC, C carpintería)~espesor máx. mm~mesa mm~WhatsApp -->
+<!-- v5: talleres aliados potenciales. Copia del mapa del equipo (samble.web.app/proveedores.html), 30-nov-2026, combinada con
+     los talleres de la copia anterior (26-nov) que no están allí.
+     Un taller por línea: nombre~dirección~ciudad~latitud~longitud~servicios (L láser, R router CNC, C carpintería; se combinan)~espesor máx. mm~mesa mm~teléfono con indicativo~sitio web -->
 <script type="text/plain" id="datosTalleres">
-CorteLaserOnLi // Nodo Base~Bogotá, Colombia~Bogotá~4.6534~-74.0836~L~9~1000x700~573102522311
-OXILAMINAS Y PERFILES RA SAS~Cl. 8 #29-46, Ricaurte, Bogotá, Colombia~Bogotá~4.6084586~-74.0959493~L~12~1300x900~573003465873
-Mecanitech SAS~Cra. 28 #6 - 62, Los Mártires, Bogotá, Cundinamarca, Colombia~Bogotá~4.6060102999999994~-74.0955948~L~12~1300x900~573106459049
-INDEMETAL S.A.S.~Cra. 29 #8-71, Bogotá, Colombia~Bogotá~4.6087239~-74.0951122~L~12~1300x900~576013702505
-Steel Laser Pro Design SAS - Corte Láser de Metal Bogotá~Carrera 29 # 6-70 Bogotá, Los Mártires, Bogotá, Cundinamarca, Colombia~Bogotá~4.6067592~-74.0963355~L~9~1200x800~573112827354
-Carpintería FEDMADERAS~Cl. 131a #58b-40, Bogotá, Colombia~Bogotá~4.7225635~-74.06861690000001~C~30~Taller completo~573102229277
-OXILASER SAS~Cl. 8 #28 57, Bogotá, Colombia~Bogotá~4.607661~-74.09518899999999~L~12~1300x900~573183484267
-Centro Comercial Parque El Ricaurte~Clle10 # 27-63, Distrito Gráfico, clle 10 #27 #63 111411, Los Mártires, Bogotá, Cundinamarca, Colombia~Bogotá~4.6086617~-74.0931962~L~12~1300x900~573208998108
-Gemini~Cl. 70 # 73A - 75, Engativá, Bogotá, Colombia~Bogotá~4.6864007~-74.0989281~R~18~2440x1220~576017444600
-Diseños y Cortes CNC~Ave Cra 30 #7-84, Bogotá, Colombia~Bogotá~4.6081622~-74.09639349999999~R~18~2440x1220~573053486800
-Ávalon Corte Láser~Cra. 68g #74B - 80, Bogotá, Colombia~Bogotá~4.6823505~-74.0844391~L~9~1200x800~573506504902
-Diseña tu Mueble~Cra, 16 #165B - 09, Bogotá, Colombia~Bogotá~4.7449113~-74.0376247~R~18~2440x1220~573058133893
-Korte Supremo CNC~Cra. 72a #71a - 76, Bogotá, Colombia~Bogotá~4.687643899999999~-74.0959179~R~18~2440x1220~573194511545
-Router Ricaurter~Calle 9 #26-51 Barrio Ricaurte, 11611, Bogotá, Colombia~Bogotá~4.6070642~-74.0926427~L~12~1300x900~573182086051
-MaDeRa de Carpintero~Cra. 29c #26 - 61 SUR, Antonio Nariño, Bogotá, Cundinamarca, Colombia~Bogotá~4.5926805~-74.112458~C~30~Taller completo~573103275697
-Corte Laser de Metal Bogotá CLB~Cl. 7 #30-59, Bogotá, Colombia~Bogotá~4.6081722~-74.0977693~R~18~2440x1220~573192240616
-JOVALCRYL, Diseño en Acrílico, Corte Láser~Cra. 57 #·4G-26, Bogotá, Colombia~Bogotá~4.6241129999999995~-74.11672899999999~L~9~1200x800~573203963925
-Carpinteros Bogotá~Cl. 142c #14152, Suba, Bogotá, Cundinamarca, Colombia~Bogotá~4.7495213~-74.1152659~C~30~Taller completo~573228379102
-Corte y Grabado Laser Economico Bogota~Cl. 75c #71a-20, Engativá, Bogotá, Cundinamarca, Colombia~Bogotá~4.6913775~-74.0905976~L~9~1200x800~573166275578
-Servicio de corte y grabado laser en Bogotá - ACERLAM AYR SAS~Cra. 23 #63a - 55, Bogotá, Colombia~Bogotá~4.6523579999999995~-74.0717073~L~9~1200x800~573103278098
-cnc~Cl. 36 Sur #72j-05, Bogotá, Colombia~Bogotá~4.6157946999999995~-74.1417733~R~18~2440x1220~573106922640
-Carpinteria_fina_bogota~Cl. 69 #93-15, Engativá, Bogotá, Cundinamarca, Colombia~Bogotá~4.6943398~-74.1128885~C~30~Taller completo~573103430178
-IN CNC~Cl. 41 Sur #74F 32 Casa, Kennedy, Bogotá, Cundinamarca, Colombia~Bogotá~4.617077~-74.1558909~R~18~2440x1220~573204513075
-SCI CORTE LASER~Cl. 8 #29 - 53, Ricaurte, Bogotá, Colombia~Bogotá~4.608407199999999~-74.09613159999999~L~12~1300x900~573007444604
-Fabrica de divisiones de baño en lamina de acero inoxidable Bogota Acerlam AyR~Cra. 23 #63a - 55 primer piso entrada 2, Bogotá, Colombia~Bogotá~4.6368889~-74.0742672~R~18~2440x1220~573209376389
-Corte y Grabado Láser Bogotá~Cl. 52 #16-63, Bogotá, Colombia~Bogotá~4.6397942~-74.06912249999999~L~9~1200x800~573208858667
-CNC CENTER~Cra. 73a #71 a-22, Engativá, Bogotá, Cundinamarca, Colombia~Bogotá~4.687945~-74.09695599999999~R~18~2440x1220~573184203636
-GR Decora con Madera - Carpintería y Muebles a Medida~Cra. 111b Bis #139-66, Bogotá, Colombia~Bogotá~4.7440164~-74.1026266~C~30~Taller completo~573178311103
-Láser Depot~Cl. 54a #15-54, Bogotá, Colombia~Bogotá~4.6423624~-74.0676462~L~9~1200x800~573174324817
-Espacio Laser Corte laser en MDF, impresión Laser, ploter~Cl. 51a Sur #86a-22, Bogotá, Colombia~Bogotá~4.6256165~-74.1781786~L~9~1200x800~573108773505
-Carpinteria de Colombia. Fábrica de cocinas integrales, closets, puertas en Bogotá.~Cl. 163 #7d-17, Usaquén, Bogotá, Cundinamarca, Colombia~Bogotá~4.7379859~-74.0250432~C~30~Taller completo~573502299693
-Mesoin~Cl. 8 #29 -53, Bogotá, Colombia~Bogotá~4.6083509000000005~-74.0961134~L~12~1300x900~573105134500
-Dinoxsa SAS~Cl. 73A #69p-15, Bogotá, Colombia~Bogotá~4.6851731~-74.089454~R~18~2440x1220~573135950141
-Mecol CNC SAS~Cl. 7 #26 - 69, Los Mártires, Bogotá, Cundinamarca, Colombia~Bogotá~4.6052534~-74.0941648~L~12~1300x900~573162411036
-Armado de muebles a domicilio~Cra, 16 #68-79, Bogotá, Colombia~Bogotá~4.6567243~-74.0647037~C~30~Taller completo~573223753254
-CUTEK Router CNC Bogotá~Cra. 74a #71-26, Bogotá, Colombia~Bogotá~4.6876918~-74.09833859999999~R~18~2440x1220~573053453930
-PANGOLA - CNC Router~Cl. 2 Sur #5-48, La Concepcion, Cajicá, Cundinamarca, Colombia~Cundinamarca~4.914444~-74.027419~R~18~2440x1220~573229102467
-Laser Graphics~Cl. 10 #29-22, Bogotá, Colombia~Bogotá~4.6100175~-74.094353~L~12~1300x900~573004956575
-Void Corte Laser~Cra. 29 #8-01, Bogotá, Colombia~Bogotá~4.6081414999999994~-74.09557439999999~L~12~1300x900~573016712466
-ACRILICOS, MADERAS, CORTES LASER Y ROUTER~Cl. 126D #118 D 07, Bogotá, Colombia~Bogotá~4.7277841~-74.1046969~L~9~1200x800~573134328236
-Acrílicos Surtiacrylicos CALLE 6° Bogotá, Colombia~Cra. 30 Bis #5b 55, Puente Aranda, Bogotá, Cundinamarca, Colombia~Bogotá~4.6062717~-74.0990152~L~9~1200x800~576012771210
-Mecatronica cnc~Cra. 29 #7-23, Bogotá, Colombia~Bogotá~4.6073623~-74.09619889999999~L~12~1300x900~573178863497
-Corte Laser Metal Tecnimetales~Ave Cra 30 #7-88, Bogotá, Colombia~Bogotá~4.6082752000000005~-74.0963026~L~12~1300x900~573052431222
-ArtekCron Corte Laser~Cra. 25 #Calle 19 20 sur, Antonio Nariño, Bogotá, Cundinamarca, Colombia~Bogotá~4.5889340999999995~-74.1067079~L~9~1200x800~573118664303
-Henders CNC Router~Fabrica Henders cnc, Cra. 52 #79 33, Bogotá, Colombia~Bogotá~4.6740721999999995~-74.0707272~R~18~2440x1220~573058343164
-Laser Steel SAS~C. 35 Sur #69B-35, Bogotá, Colombia~Bogotá~4.6132281~-74.1381038~R~18~2440x1220~573507068278
-Utopía. Carpintería y Ebanistería~Cl. 41 Sur #87 i 10, Bogotá, Colombia~Bogotá~4.6356373~-74.1690715~C~30~Taller completo~573023453382
-Acermetalicas~Cra. 28 #6-57, Bogotá, Colombia~Bogotá~4.605975~-74.09583429999999~L~12~1300x900~
-CYGNI Ingeniería | Servicio Corte Láser, Señalización, Publicidad, Fábrica de letreros~Cra. 27b #24B-23, Bogotá, Colombia~Bogotá~4.6236646~-74.0799164~L~9~1200x800~573107603311
-Servicio de corte laser chefmasters~Cl. 12 #28-69, Bogotá, Colombia~Bogotá~4.611203199999999~-74.09226919999999~L~12~1300x900~573014509322
-MACROLASER~Cl. 24 #19B - 73, Los Mártires, Bogotá, Cundinamarca, Colombia~Bogotá~4.6190865~-74.0790593~R~18~2440x1220~573229422715
-INMEC CNC~Av Ferrocarril de Occidente #3365, Bogotá, Colombia~Bogotá~4.6231896~-74.0893528~R~18~2440x1220~576012686040
-Corte Láser Colombia~Cra. 69p #78-68, Engativá, Bogotá, Cundinamarca, Colombia~Bogotá~4.6884105~-74.08496029999999~R~18~2440x1220~573132921385
-Corte Y Grabado Laser~Cl. 20 Sur #2516, Bogotá, Colombia~Bogotá~4.588848~-74.10758779999999~R~18~2440x1220~
-Carpinteria Y Tapiceria Cañadulce~Dg. 59 #22-15, Bogotá, Colombia~Bogotá~4.6465441~-74.07061949999999~C~30~Taller completo~573108743081
-Fabrica de muebles en madera TK3~Cra. 53 #72-36, Barrios Unidos, Bogotá, Cundinamarca, Colombia~Bogotá~4.6696995999999995~-74.0751928~C~30~Taller completo~573134462326
-CUTTING LASER COLOMBIA~Cl. 66a #95-22, Engativá, Bogotá, Cundinamarca, Colombia~Bogotá~4.6943496~-74.1166281~L~9~1200x800~573203242975
-A.S.MOBILIARIO - Muebles a Medida en Bogotá~Cra. 29b #78-78, Bogotá, Colombia~Bogotá~4.6716558~-74.06811139999999~C~30~Taller completo~573115655166
-FERRETERIA RAPICORTES SAS~Cl. 67 #28A-26, Bogotá, Colombia~Bogotá~4.6610543~-74.0741725~R~18~2440x1220~573132086108
-Carpinteros Bogotá MULTIMUEBLES~Cl. 188 #15-36, Bogotá, Colombia~Bogotá~4.7651538~-74.0352055~C~30~Taller completo~573142580626
-CORTE Y GRABADO LASER~Cl. 50 Sur #33-04, Tunjuelito, Bogotá, Colombia~Bogotá~4.5852639~-74.1354664~R~18~2440x1220~576017285817
-Carpintería en Bogotá Mobiliaria Andrés Torres~Cra. 98b #128c-56, Suba, Bogotá, Cundinamarca, Colombia~Bogotá~4.7273846~-74.0974846~C~30~Taller completo~573132351910
-MOBLIcasa - Fabrica de muebles en madera~Cl. 68a #90B17, Engativá, Bogotá, Cundinamarca, Colombia~Bogotá~4.6937115~-74.11268030000001~C~30~Taller completo~573108859156
-Acridiseño & Formas Sas~Cra. 26 #4b-53, Los Mártires, Bogotá, Cundinamarca, Colombia~Bogotá~4.6018925~-74.096065~L~9~1200x800~576012104924
-Láminas y Cortes Bogotá SAS~Cra. 29 #7-80, Bogotá, Colombia~Bogotá~4.6076782~-74.0956674~L~12~1300x900~576014437610
-a7innova | Diseño Industrial Corte y Grabado Laser~Cra. 65b #68-23, Barrios Unidos, Bogotá, Cundinamarca, Colombia~Bogotá~4.6755911999999995~-74.08416439999999~L~9~1200x800~573208064696
-Carpintería Muebles Morely~Cra. 77A #52a-03, Bogotá, Colombia~Bogotá~4.6753922~-74.1119643~C~30~Taller completo~573143975379
-SL Smart Laser SAS - Servicio de corte, marcación y grabado Laser - Kennedy-Bogota - Barrio la Igualdad~Cra. 69b #2b-51, Kennedy, Bogotá, Cundinamarca, Colombia~Bogotá~4.6246249~-74.1295008~L~9~1200x800~573153577275
-Muebles a la Medida Carpinteria Alianza~Cra 20, Cl. 28 Sur #No 22, Rafael Uribe Uribe, Bogotá, Cundinamarca, Colombia~Bogotá~4.583513~-74.1048383~C~30~Taller completo~573176955144
-DYD FACTORY Corte láser e Impresión~Cl. 95, Bogotá, Colombia~Bogotá~4.6855535999999995~-74.0667345~L~9~1200x800~573004313010
-Gepetto Taller de Madera~Cra. 80k #65a 42 sur, Bosa, Bogotá, Cundinamarca, Colombia~Bogotá~4.6088235~-74.1885252~C~30~Taller completo~573223761123
-Carpintería, Diseño y Decoraciones~Cra. 25 #24A - 39, Los Mártires, Bogotá, Cundinamarca, Colombia~Bogotá~4.6209465~-74.0787374~C~30~Taller completo~573158467045
-creativewood carpinteria sas~Cl. 64 #70 30, Bogotá, Colombia~Bogotá~4.6737277~-74.09905380000001~C~30~Taller completo~573154715104
-Maderformas~Cra. 116, Fontibón, Bogotá, Cundinamarca, Colombia~Bogotá~4.6785006~-74.1621673~C~30~Taller completo~576017447028
-Corte Laser De Metal Bogotá S&C~Cra 27 #9 - 80, Bogotá, D.C, Bogotá, Colombia~Bogotá~4.6080466~-74.0924091~L~12~1300x900~573209967588
-Eureka Descubre tu Espacio Sas~Cra. 25B #32 a 34 sur, Bogotá, Colombia~Bogotá~4.584009099999999~-74.11737819999999~R~18~2440x1220~573193479825
-Carpintería Santiago Madera de Ciervo~Cl. 21 #88 a 79, Bogotá, Colombia~Bogotá~4.6672731999999995~-74.1340891~C~30~Taller completo~573157795172
-MUEBLES FAVEC carpintería~Cl. 129 #53c-11, Suba, Bogotá, Cundinamarca, Colombia~Bogotá~4.7162891~-74.061073~C~30~Taller completo~573332681045
-Acrylaser~Cra 19 #71-48, Bogotá, Colombia~Bogotá~4.6598346~-74.0644054~L~9~1200x800~573112709588
-CORTE CNC~Cra. 21 #161-30, Bogotá, Colombia~Bogotá~4.7416386~-74.0455503~R~18~2440x1220~573154504934
-AcriYa s.a.s~Cl 72 #20b 55, Bogotá, Colombia~Bogotá~4.660913799999999~-74.0644848~L~9~1200x800~
-Toco Madera | Diseño en madera y muebles a medida~Bogotá, Colombia~Bogotá~4.6989589~-74.1190009~C~30~Taller completo~573114876073
-Acrilicos Diacrilicos~Cra. 53c Bis, Bogotá, Colombia~Bogotá~4.6235678~-74.1123906~L~9~1200x800~573103521855
-efe-design.web.app~Bosque popular~Bogotá~4.674595~-74.100503~L~12~1200x800~573102522311
-efe-design.web.app~Bosque popular~Bogotá~4.674595~-74.100503~L~12~1200x800~573102522311
+Servicio de corte y grabado laser en Bogotá - ACERLAM AYR SAS~Cra. 23 #63a - 55, Bogotá, Colombia~Bogotá~4.6523579999999995~-74.0717073~L~9~1200x900~573103278098~https://acerlamayr.com/
+La fabrica laser~Av. Calle 53 #16-17, Teusaquillo, Bogotá, Cundinamarca, Colombia~Bogotá~4.6406211~-74.0684995~L~9~1200x900~~
+Laser Design Studio~Cra. 14 #148-20, Bogotá, Colombia~Bogotá~4.7292597999999995~-74.0385767~L~9~1200x900~573165711094~https://laserdesign.studio/
+CORTE CNC~Cra. 21 #161-30, Bogotá, Colombia~Bogotá~4.7416386~-74.0455503~LR~25~2440x1220~573154504934~https://www.instagram.com/cnc_corte/
+LaserYa Corte laser Suba impresión digital~Dg. 127 Bis #91B-37, Suba Rincon, Bogotá, Cundinamarca, Colombia~Bogotá~4.718776699999999~-74.093088~L~9~1200x900~573105551542~
+Corte y Grabado Láser Bogotá~Cl. 52 #16-63, Bogotá, Colombia~Bogotá~4.6397942~-74.06912249999999~L~9~1200x900~573208858667~
+a7innova | Diseño Industrial Corte y Grabado Laser~Cra. 65b #68-23, Barrios Unidos, Bogotá, Cundinamarca, Colombia~Bogotá~4.6755911999999995~-74.08416439999999~L~9~1200x900~573208064696~
+SL Smart Laser SAS - Servicio de corte, marcación y grabado Laser - Kennedy-Bogota - Barrio la Igualdad~Cra. 69b #2b-51, Kennedy, Bogotá, Cundinamarca, Colombia~Bogotá~4.6246249~-74.1295008~L~9~1200x900~573153577275~http://www.smartlaser.com.co/
+FAMOS DISEÑO CORTE Y GRABADO LASER~Cra. 35b #1F 25, Puente Aranda, Bogotá, Cundinamarca, Colombia~Bogotá~4.6049029~-74.108884~L~9~1200x900~573138858884~
+ArtekCron Corte Laser~Cra. 25 #Calle 19 20 sur, Antonio Nariño, Bogotá, Cundinamarca, Colombia~Bogotá~4.5889340999999995~-74.1067079~L~9~1200x900~573118664303~http://artekcron.com/
+Corte, marcado y Grabado Laser Ambientes Verdes~Cra. 55 #76 - 29, Barrios Unidos, Bogotá, Cundinamarca, Colombia~Bogotá~4.669823~-74.0691581~L~9~1200x900~573222001658~
+ACRILICOS, MADERAS, CORTES LASER Y ROUTER~Cl. 126D #118 D 07, Bogotá, Colombia~Bogotá~4.7277841~-74.1046969~L~9~1200x900~573134328236~https://www.facebook.com/Almagisti-Desarrollo-Industrial-720750704736402/?ref=settings
+Corte y Grabado Laser Economico Bogota~Cl. 75c #71a-20, Engativá, Bogotá, Cundinamarca, Colombia~Bogotá~4.6913775~-74.0905976~L~9~1200x900~573166275578~http://cortelaserbogota.com/
+Corte Laser Emanuel~parque, Cl. 58 C Sur, Bogotá, Colombia~Bogotá~4.6128634~-74.1814981~L~9~1200x900~573041143622~
+Grabado y Corte Laser Bogota~Cra. 25, Los Mártires, Bogotá, Colombia~Bogotá~4.6235719~-74.0799033~L~9~1200x900~573208516517~http://www.grabadoycortelaser.com/
+Henders CNC Router~Fabrica Henders cnc, Cra. 52 #79 33, Bogotá, Colombia~Bogotá~4.6740721999999995~-74.0707272~LR~25~2440x1220~573058343164~https://www.zeder.com.co/
+CUTEK Router CNC Bogotá~Cra. 74a #71-26, Bogotá, Colombia~Bogotá~4.6876918~-74.09833859999999~LR~25~2440x1220~573053453930~
+Diseños y Cortes CNC~Ave Cra 30 #7-84, Bogotá, Colombia~Bogotá~4.6081622~-74.09639349999999~LR~25~2440x1220~573053486800~http://disenosycortescnc.co/
+Arte ligero Colombia (CNC Router - Plasma)~Cra. 8c #161-13, Usaquén, Bogotá, Cundinamarca, Colombia~Bogotá~4.737432~-74.028662~LR~25~2440x1220~573176796621~http://www.arteligerocolombia.com/
+CNC CENTER~Cra. 73a #71 a-22, Engativá, Bogotá, Cundinamarca, Colombia~Bogotá~4.687945~-74.09695599999999~LR~25~2440x1220~573184203636~http://www.cnccenter.co/
+IN CNC~Cl. 41 Sur #74F 32 Casa, Kennedy, Bogotá, Cundinamarca, Colombia~Bogotá~4.617077~-74.1558909~LR~25~2440x1220~573204513075~http://www.incnc.com.co/
+Eureka Descubre tu Espacio Sas~Cra. 25B #32 a 34 sur, Bogotá, Colombia~Bogotá~4.584009099999999~-74.11737819999999~LR~25~2440x1220~573193479825~https://www.instagram.com/eureka_creations_/
+PANGOLA - CNC Router~Cl. 2 Sur #5-48, La Concepcion, Cajicá, Cundinamarca, Colombia~Bogotá~4.914444~-74.027419~LR~25~2440x1220~573229102467~http://instagram.com/pangola.taller
+Corte laser, plasma CNC e impresion 3D Fahysa SAS~Cl. 37a Sur #69b-12, Bogotá, Colombia~Bogotá~4.6122308~-74.1391647~LR~25~2440x1220~~
+MOBILIARIO ZEDER~Cra. 52 #79-33, Bogotá, Colombia~Bogotá~4.6740721999999995~-74.0707272~LR~25~2440x1220~573043558080~http://www.zeder.com.co/
+Korte Supremo CNC~Cra. 72a #71a - 76, Bogotá, Colombia~Bogotá~4.687643899999999~-74.0959179~LR~25~2440x1220~573194511545~https://serviciocnc.com/
+Corte Router Cnc~Cl. 74, Barrios Unidos, Bogotá, Colombia~Bogotá~4.6640967~-74.06516049999999~LR~25~2440x1220~~
+Corte Laser de Metal Bogotá CLB~Cl. 7 #30-59, Bogotá, Colombia~Bogotá~4.6081722~-74.0977693~L~9~1200x900~573192240616~https://cortelaserbeltran.com/
+Incorpus Corte Laser , Impresión UV Bogota,~Cl. 16f #78 G -19, Bogotá, Colombia~Bogotá~4.6527673~-74.13167419999999~L~9~1200x900~573192186015~https://incorpuspublicidadempresarial.com/
+Steel Laser Pro Design SAS - Corte Láser de Metal Bogotá~Carrera 29 # 6-70 Bogotá, Los Mártires, Bogotá, Cundinamarca, Colombia~Bogotá~4.6067592~-74.0963355~L~9~1200x900~573112827354~http://www.steellaserpro.com/
+CORTE LASER GRAN FORMATO - GRABADO METALES - PLOTTER DE CORTE 1,2M - PROMOCIONALES EMPRESARIALES~Cl. 29 Sur #52 A 51, Puente Aranda, Bogotá, Cundinamarca, Colombia~Bogotá~4.6057181~-74.127764~L~9~1200x900~573102687774~
+CYGNI Ingeniería | Servicio Corte Láser, Señalización, Publicidad, Fábrica de letreros~Cra. 27b #24B-23, Bogotá, Colombia~Bogotá~4.6236646~-74.0799164~L~9~1200x900~573107603311~http://www.grabadoycortelaser.com
+Lasergraph~Calle 10 #27-16 Local 202 Bogotá, Los Mártires, Bogotá, Cundinamarca, Colombia~Bogotá~4.6084226~-74.0925165~L~9~1200x900~573106875274~https://www.instagram.com/lasergraphdesign/
+BOGOTA DISEÑO Y CORTE LÁSER~Cl. 150 #19 12 ofc 201, Usaquén, Bogotá, Cundinamarca, Colombia~Bogotá~4.731746~-74.0452008~L~9~1200x900~573142541041~
+CorteLaserOnLi // Nodo Base~Bogotá, Colombia~Bogotá~4.6534~-74.0836~L~9~1000x700~573102522311~
+OXILAMINAS Y PERFILES RA SAS~Cl. 8 #29-46, Ricaurte, Bogotá, Colombia~Bogotá~4.6084586~-74.0959493~L~12~1300x900~573003465873~
+Mecanitech SAS~Cra. 28 #6 - 62, Los Mártires, Bogotá, Cundinamarca, Colombia~Bogotá~4.6060102999999994~-74.0955948~L~12~1300x900~573106459049~
+INDEMETAL S.A.S.~Cra. 29 #8-71, Bogotá, Colombia~Bogotá~4.6087239~-74.0951122~L~12~1300x900~576013702505~
+Carpintería FEDMADERAS~Cl. 131a #58b-40, Bogotá, Colombia~Bogotá~4.7225635~-74.06861690000001~C~30~Taller completo~573102229277~
+OXILASER SAS~Cl. 8 #28 57, Bogotá, Colombia~Bogotá~4.607661~-74.09518899999999~L~12~1300x900~573183484267~
+Centro Comercial Parque El Ricaurte~Clle10 # 27-63, Distrito Gráfico, clle 10 #27 #63 111411, Los Mártires, Bogotá, Cundinamarca, Colombia~Bogotá~4.6086617~-74.0931962~L~12~1300x900~573208998108~
+Gemini~Cl. 70 # 73A - 75, Engativá, Bogotá, Colombia~Bogotá~4.6864007~-74.0989281~R~18~2440x1220~576017444600~
+Ávalon Corte Láser~Cra. 68g #74B - 80, Bogotá, Colombia~Bogotá~4.6823505~-74.0844391~L~9~1200x800~573506504902~
+Diseña tu Mueble~Cra, 16 #165B - 09, Bogotá, Colombia~Bogotá~4.7449113~-74.0376247~R~18~2440x1220~573058133893~
+Router Ricaurter~Calle 9 #26-51 Barrio Ricaurte, 11611, Bogotá, Colombia~Bogotá~4.6070642~-74.0926427~L~12~1300x900~573182086051~
+MaDeRa de Carpintero~Cra. 29c #26 - 61 SUR, Antonio Nariño, Bogotá, Cundinamarca, Colombia~Bogotá~4.5926805~-74.112458~C~30~Taller completo~573103275697~
+JOVALCRYL, Diseño en Acrílico, Corte Láser~Cra. 57 #·4G-26, Bogotá, Colombia~Bogotá~4.6241129999999995~-74.11672899999999~L~9~1200x800~573203963925~
+Carpinteros Bogotá~Cl. 142c #14152, Suba, Bogotá, Cundinamarca, Colombia~Bogotá~4.7495213~-74.1152659~C~30~Taller completo~573228379102~
+cnc~Cl. 36 Sur #72j-05, Bogotá, Colombia~Bogotá~4.6157946999999995~-74.1417733~R~18~2440x1220~573106922640~
+Carpinteria_fina_bogota~Cl. 69 #93-15, Engativá, Bogotá, Cundinamarca, Colombia~Bogotá~4.6943398~-74.1128885~C~30~Taller completo~573103430178~
+SCI CORTE LASER~Cl. 8 #29 - 53, Ricaurte, Bogotá, Colombia~Bogotá~4.608407199999999~-74.09613159999999~L~12~1300x900~573007444604~
+Fabrica de divisiones de baño en lamina de acero inoxidable Bogota Acerlam AyR~Cra. 23 #63a - 55 primer piso entrada 2, Bogotá, Colombia~Bogotá~4.6368889~-74.0742672~R~18~2440x1220~573209376389~
+GR Decora con Madera - Carpintería y Muebles a Medida~Cra. 111b Bis #139-66, Bogotá, Colombia~Bogotá~4.7440164~-74.1026266~C~30~Taller completo~573178311103~
+Láser Depot~Cl. 54a #15-54, Bogotá, Colombia~Bogotá~4.6423624~-74.0676462~L~9~1200x800~573174324817~
+Espacio Laser Corte laser en MDF, impresión Laser, ploter~Cl. 51a Sur #86a-22, Bogotá, Colombia~Bogotá~4.6256165~-74.1781786~L~9~1200x800~573108773505~
+Carpinteria de Colombia. Fábrica de cocinas integrales, closets, puertas en Bogotá.~Cl. 163 #7d-17, Usaquén, Bogotá, Cundinamarca, Colombia~Bogotá~4.7379859~-74.0250432~C~30~Taller completo~573502299693~
+Mesoin~Cl. 8 #29 -53, Bogotá, Colombia~Bogotá~4.6083509000000005~-74.0961134~L~12~1300x900~573105134500~
+Dinoxsa SAS~Cl. 73A #69p-15, Bogotá, Colombia~Bogotá~4.6851731~-74.089454~R~18~2440x1220~573135950141~
+Mecol CNC SAS~Cl. 7 #26 - 69, Los Mártires, Bogotá, Cundinamarca, Colombia~Bogotá~4.6052534~-74.0941648~L~12~1300x900~573162411036~
+Armado de muebles a domicilio~Cra, 16 #68-79, Bogotá, Colombia~Bogotá~4.6567243~-74.0647037~C~30~Taller completo~573223753254~
+Laser Graphics~Cl. 10 #29-22, Bogotá, Colombia~Bogotá~4.6100175~-74.094353~L~12~1300x900~573004956575~
+Void Corte Laser~Cra. 29 #8-01, Bogotá, Colombia~Bogotá~4.6081414999999994~-74.09557439999999~L~12~1300x900~573016712466~
+Acrílicos Surtiacrylicos CALLE 6° Bogotá, Colombia~Cra. 30 Bis #5b 55, Puente Aranda, Bogotá, Cundinamarca, Colombia~Bogotá~4.6062717~-74.0990152~L~9~1200x800~576012771210~
+Mecatronica cnc~Cra. 29 #7-23, Bogotá, Colombia~Bogotá~4.6073623~-74.09619889999999~L~12~1300x900~573178863497~
+Corte Laser Metal Tecnimetales~Ave Cra 30 #7-88, Bogotá, Colombia~Bogotá~4.6082752000000005~-74.0963026~L~12~1300x900~573052431222~
+Laser Steel SAS~C. 35 Sur #69B-35, Bogotá, Colombia~Bogotá~4.6132281~-74.1381038~R~18~2440x1220~573507068278~
+Utopía. Carpintería y Ebanistería~Cl. 41 Sur #87 i 10, Bogotá, Colombia~Bogotá~4.6356373~-74.1690715~C~30~Taller completo~573023453382~
+Acermetalicas~Cra. 28 #6-57, Bogotá, Colombia~Bogotá~4.605975~-74.09583429999999~L~12~1300x900~~
+Servicio de corte laser chefmasters~Cl. 12 #28-69, Bogotá, Colombia~Bogotá~4.611203199999999~-74.09226919999999~L~12~1300x900~573014509322~
+MACROLASER~Cl. 24 #19B - 73, Los Mártires, Bogotá, Cundinamarca, Colombia~Bogotá~4.6190865~-74.0790593~R~18~2440x1220~573229422715~
+INMEC CNC~Av Ferrocarril de Occidente #3365, Bogotá, Colombia~Bogotá~4.6231896~-74.0893528~R~18~2440x1220~576012686040~
+Corte Láser Colombia~Cra. 69p #78-68, Engativá, Bogotá, Cundinamarca, Colombia~Bogotá~4.6884105~-74.08496029999999~R~18~2440x1220~573132921385~
+Corte Y Grabado Laser~Cl. 20 Sur #2516, Bogotá, Colombia~Bogotá~4.588848~-74.10758779999999~R~18~2440x1220~~
+Carpinteria Y Tapiceria Cañadulce~Dg. 59 #22-15, Bogotá, Colombia~Bogotá~4.6465441~-74.07061949999999~C~30~Taller completo~573108743081~
+Fabrica de muebles en madera TK3~Cra. 53 #72-36, Barrios Unidos, Bogotá, Cundinamarca, Colombia~Bogotá~4.6696995999999995~-74.0751928~C~30~Taller completo~573134462326~
+CUTTING LASER COLOMBIA~Cl. 66a #95-22, Engativá, Bogotá, Cundinamarca, Colombia~Bogotá~4.6943496~-74.1166281~L~9~1200x800~573203242975~
+A.S.MOBILIARIO - Muebles a Medida en Bogotá~Cra. 29b #78-78, Bogotá, Colombia~Bogotá~4.6716558~-74.06811139999999~C~30~Taller completo~573115655166~
+FERRETERIA RAPICORTES SAS~Cl. 67 #28A-26, Bogotá, Colombia~Bogotá~4.6610543~-74.0741725~R~18~2440x1220~573132086108~
+Carpinteros Bogotá MULTIMUEBLES~Cl. 188 #15-36, Bogotá, Colombia~Bogotá~4.7651538~-74.0352055~C~30~Taller completo~573142580626~
+CORTE Y GRABADO LASER~Cl. 50 Sur #33-04, Tunjuelito, Bogotá, Colombia~Bogotá~4.5852639~-74.1354664~R~18~2440x1220~576017285817~
+Carpintería en Bogotá Mobiliaria Andrés Torres~Cra. 98b #128c-56, Suba, Bogotá, Cundinamarca, Colombia~Bogotá~4.7273846~-74.0974846~C~30~Taller completo~573132351910~
+MOBLIcasa - Fabrica de muebles en madera~Cl. 68a #90B17, Engativá, Bogotá, Cundinamarca, Colombia~Bogotá~4.6937115~-74.11268030000001~C~30~Taller completo~573108859156~
+Acridiseño & Formas Sas~Cra. 26 #4b-53, Los Mártires, Bogotá, Cundinamarca, Colombia~Bogotá~4.6018925~-74.096065~L~9~1200x800~576012104924~
+Láminas y Cortes Bogotá SAS~Cra. 29 #7-80, Bogotá, Colombia~Bogotá~4.6076782~-74.0956674~L~12~1300x900~576014437610~
+Carpintería Muebles Morely~Cra. 77A #52a-03, Bogotá, Colombia~Bogotá~4.6753922~-74.1119643~C~30~Taller completo~573143975379~
+Muebles a la Medida Carpinteria Alianza~Cra 20, Cl. 28 Sur #No 22, Rafael Uribe Uribe, Bogotá, Cundinamarca, Colombia~Bogotá~4.583513~-74.1048383~C~30~Taller completo~573176955144~
+DYD FACTORY Corte láser e Impresión~Cl. 95, Bogotá, Colombia~Bogotá~4.6855535999999995~-74.0667345~L~9~1200x800~573004313010~
+Gepetto Taller de Madera~Cra. 80k #65a 42 sur, Bosa, Bogotá, Cundinamarca, Colombia~Bogotá~4.6088235~-74.1885252~C~30~Taller completo~573223761123~
+Carpintería, Diseño y Decoraciones~Cra. 25 #24A - 39, Los Mártires, Bogotá, Cundinamarca, Colombia~Bogotá~4.6209465~-74.0787374~C~30~Taller completo~573158467045~
+creativewood carpinteria sas~Cl. 64 #70 30, Bogotá, Colombia~Bogotá~4.6737277~-74.09905380000001~C~30~Taller completo~573154715104~
+Maderformas~Cra. 116, Fontibón, Bogotá, Cundinamarca, Colombia~Bogotá~4.6785006~-74.1621673~C~30~Taller completo~576017447028~
+Corte Laser De Metal Bogotá S&C~Cra 27 #9 - 80, Bogotá, D.C, Bogotá, Colombia~Bogotá~4.6080466~-74.0924091~L~12~1300x900~573209967588~
+Carpintería Santiago Madera de Ciervo~Cl. 21 #88 a 79, Bogotá, Colombia~Bogotá~4.6672731999999995~-74.1340891~C~30~Taller completo~573157795172~
+MUEBLES FAVEC carpintería~Cl. 129 #53c-11, Suba, Bogotá, Cundinamarca, Colombia~Bogotá~4.7162891~-74.061073~C~30~Taller completo~573332681045~
+Acrylaser~Cra 19 #71-48, Bogotá, Colombia~Bogotá~4.6598346~-74.0644054~L~9~1200x800~573112709588~
+AcriYa s.a.s~Cl 72 #20b 55, Bogotá, Colombia~Bogotá~4.660913799999999~-74.0644848~L~9~1200x800~~
+Toco Madera | Diseño en madera y muebles a medida~Bogotá, Colombia~Bogotá~4.6989589~-74.1190009~C~30~Taller completo~573114876073~
+Acrilicos Diacrilicos~Cra. 53c Bis, Bogotá, Colombia~Bogotá~4.6235678~-74.1123906~L~9~1200x800~573103521855~
+Corte Láser Barranquilla @cortelaserbarranquilla~Cl. 77 #21c-87, Soledad, Barranquilla, Atlántico, Colombia~Barranquilla~10.9182674~-74.8116521~L~9~1200x900~573008430122~
+CORTE LASER BARRANQUILLA~Cra. 44 #42-22 local 3 Y 4, Nte. Centro Historico, Barranquilla, Atlántico, Colombia~Barranquilla~10.9841436~-74.7831997~L~9~1200x900~573046567905~https://estampadoypublicidad.com/servicios/corte-laser/
+DECORA LASER COLOMBIA~Cl. 48g #9sur - 23, Los Corales, Barranquilla, Atlántico, Colombia~Barranquilla~10.923853999999999~-74.8113048~L~9~1200x900~573166976354~
+Molduras & Marcos~Cra. 48 #72-105, Nte. Centro Historico, Barranquilla, Atlántico, Colombia~Barranquilla~10.9962357~-74.8057012~L~9~1200x900~573008177364~http://linktr.ee/moldurasymarcos.com
+sKyCell~Cl. 53d #20B-23, El Valle, Barranquilla, Atlántico, Colombia~Barranquilla~10.967148499999999~-74.8011106~L~9~1200x900~576053474223~
+Arte Láser JG~Cl. 27b #5b 19, Sur Orient, Barranquilla, Atlántico, Colombia~Barranquilla~10.9447291~-74.7799972~L~9~1200x900~573012998027~https://artelaserjg.cercia.co/
+ServiCaribe Digital~Cra. 43 #41-53, Nte. Centro Historico, Barranquilla, Atlántico, Colombia~Barranquilla~10.9822233~-74.78320819999999~L~9~1200x900~573045511341~https://www.servicaribedigital.com/servicios
+Láser Mátrix. sas~Cra. 59 #Calle 84, Nte. Centro Historico, Barranquilla, Atlántico, Colombia~Barranquilla~11.010561299999999~-74.81196349999999~L~9~1200x900~573023361104~
+Homecenter | Barranquilla Centro~Cra. 46 #48-50, Nte. Centro Historico, Barranquilla, Atlántico, Colombia~Barranquilla~10.9886561~-74.7871237~LR~25~2440x1220~018000127373~http://www.homecenter.com.co/homecenter-co/
+Homecenter Barranquilla Calle 30~Cra. 10 #27b - 211, Sur Orient, Barranquilla, Atlántico, Colombia~Barranquilla~10.9475064~-74.7833787~LR~25~2440x1220~018000127373~http://homecenter.com.co/
+LASER-MAC SAS~Cl. 41 #25-03, Bucaramanga, Santander, Colombia~Bucaramanga~7.1179897~-73.1168149~L~9~1200x900~573202974333~http://www.laser-mac.com/
+Ciudad Laser - Corte Laser Bucaramanga~Cra 23 # 21 43, Comuna 4 Occidental, Bucaramanga, Santander, Colombia~Bucaramanga~7.127718499999999~-73.1225089~LR~25~2440x1220~573016573942~https://www.culturalaser.com/
+KyM Manufacturas Corte láser~Cl 36 #27-103 Loc 104, Mejoras Públicas, Bucaramanga, Santander, Colombia~Bucaramanga~7.1219103~-73.11573729999999~LR~25~2440x1220~573156241357~http://www.kymmanufacturas.com/
+Gravo Laser Colombia S.A.S~Cra 16 #15-43, San Francisco, Bucaramanga, Santander, Colombia~Bucaramanga~7.1314585~-73.1293136~L~9~1200x900~573112321731~
+Infinity-laser~Cra. 13 # 34-66, Centro, Bucaramanga, Santander, Colombia~Bucaramanga~7.1182623~-73.12837379999999~L~9~1200x900~573054152866~https://infinity-laser.com/
+Propalar~via al barrio el carmen, Calle 127 #48-71, Floridablanca, Santander, Colombia~Bucaramanga~7.087023299999999~-73.0944117~L~9~1200x900~573017116119~
+TACA TACA Casa Taller - Hazlo tu mismo~Cra 23 # 21 - 43, Comuna 4 Occidental, Bucaramanga, Santander, Colombia~Bucaramanga~7.1278063~-73.1224763~L~9~1200x900~573016573942~
+Corte laser Bucaramanga - Corte laser Giron - Corte por chorro de agua - Servicio de corte laser Bucaramanga - HYDRO BAS~Calle 60 No. 16-47, Barrio La Esmeralda, Bodega 4, Girón, Santander, Colombia~Bucaramanga~7.086222599999999~-73.1653747~L~9~1200x900~573173320130~https://hydrobas.co/
+CORTE LASER~Cl. 39 #21-27, Bolívar, Bucaramanga, Santander, Colombia~Bucaramanga~7.1180634~-73.1205507~L~9~1200x900~573106257287~
+CORTEQUIPOS CNC~Cl. 41 #19-94, Bolívar, Bucaramanga, Santander, Colombia~Bucaramanga~7.116868299999999~-73.1213987~LR~25~2440x1220~573183895296~http://www.cortequiposcnc.com/
+Andro Studios Colombia~Cra 16 #22-60, Comuna 4 Occidental, Bucaramanga, Santander, Colombia~Bucaramanga~7.1255161~-73.12827759999999~LR~25~2440x1220~573174139619~http://www.instagram.com/androstudioscolombia/
+Metalmecánica Torfres SAS~Cl. 23 # 16 - 66, Comuna 4 Occidental, Bucaramanga, Santander, Colombia~Bucaramanga~7.1253554~-73.12750009999999~LR~25~2440x1220~573152787736~https://mtorfres.com/
+Avisos La Placa~Cra. 18 #22-20, Comuna 4 Occidental, Bucaramanga, Santander, Colombia~Bucaramanga~7.126156~-73.1267573~LR~25~2440x1220~573186911517~
+Homecenter | Bucaramanga~Cra 21 #45-02, Bucaramanga, Santander, Colombia~Bucaramanga~7.115765~-73.1204929~LR~25~2440x1220~018000127373~http://www.homecenter.com.co/
+Dimension Creativa Bga~Cl. 107 #22a-101, Bucaramanga, Santander, Colombia~Bucaramanga~7.0843019~-73.1139955~L~9~1200x900~573184293267~https://linktr.ee/dcreativabga
+Corte Laser Cali~Cl. 10 #31-73, Colseguros, Cali, Valle del Cauca, Colombia~Cali~3.4277813999999998~-76.53236989999999~L~9~1200x900~573012218719~https://www.cortelasercali.com/
+AquiesArte Corte Laser~Cl. 10 #31-71, Colseguros, Cali, Valle del Cauca, Colombia~Cali~3.4276290000000005~-76.5325137~L~9~1200x900~573012218719~
+Mundo Láser Cali~Cra. 4 #19 - 67, San Nicolas, Cali, Valle del Cauca, Colombia~Cali~3.455581~-76.5260224~L~9~1200x900~573023612510~https://www.instagram.com/mundolasercali/
+Corte y Grabado Laser~Cl. 16 #9-06 Loc 2, Cali, Valle del Cauca, Colombia~Cali~3.4489254~-76.5271546~L~9~1200x900~573173498608~
+Arte & Diseño Laser~DIAGONAL 50 OESTE # 3-47, El Cortijo, Cali, Valle del Cauca, Colombia~Cali~3.4169468~-76.5567377~L~9~1200x900~573008227620~https://es-la.facebook.com/pages/category/Art/Arte-Dise%C3%B1o-Laser-244486302914685/
+CYM Soluciones Gráficas~Cra. 3 #15-29, San Nicolas, Cali, Valle del Cauca, Colombia~Cali~3.4545535999999997~-76.52980889999999~L~9~1200x900~573106066343~
+Grabart Corte y Grabado Láser~Cra. 5 #18-74, San Nicolas, Cali, Valle del Cauca, Colombia~Cali~3.4541323~-76.5264882~L~9~1200x900~573162794415~
+CR Punto Laser Cali~Cra. 5 #14-37, San Pedro, Cali, Valle del Cauca, Colombia~Cali~3.453356~-76.530172~L~9~1200x900~573122606741~https://crpuntolaser.com/
+Tallerdejuliana Cali-Letreros Personalizados~Cl. 9 #23C-06, La Alameda, Cali, Valle del Cauca, Colombia~Cali~3.4351935~-76.5349213~L~9~1200x900~573104296711~https://www.instagram.com/tallerdejuliana?utm_source=qr&igsh=MWZ4d3lkZnUyMGs1Nw==
+Corte y Grabado Laser C&B~Cra. 36b #5B3-20, San Fernando, Cali, Valle del Cauca, Colombia~Cali~3.4276020999999997~-76.5416029~L~9~1200x900~573113169143~
+Láser Artesanias~Cra. 9 #15-1, Cali, Valle del Cauca, Colombia~Cali~3.4488535~-76.5274434~L~9~1200x900~573143369426~
+Triplex Del Sur~Cl. 23 #3, Comuna 10, Cali, Valle del Cauca, Colombia~Cali~3.4125768~-76.5223858~L~9~1200x900~576023354566~https://m.facebook.com/TriplexDelSur/
+Arte A Laser~Cra. 23 #7A - 45, Bretana, Cali, Valle del Cauca, Colombia~Cali~3.4373753~-76.5353812~LR~25~2440x1220~573197874080~
+Laser Digital Impresores~Cl. 20 # 4-25, San Nicolas, Cali, Valle del Cauca, Colombia~Cali~3.4554807~-76.5256084~L~9~1200x900~573173661045~
+CART 3D CORTE Y GRABADO LASER~Cl. 11a #22-92, Bretana, Cali, Valle del Cauca, Colombia~Cali~3.4364882999999997~-76.5301333~L~9~1200x900~573232902399~https://www.instagram.com/c_art__3d/
+Corte CNC | Innova CNC Corte~Cl 8 #27-16, La Alameda, Cali, Valle del Cauca, Colombia~Cali~3.4327647~-76.5365467~LR~25~2440x1220~573174974652~
+Innova cnc~Cl 8 #27-16, La Alameda, Cali, Valle del Cauca, Colombia~Cali~3.4327647~-76.5365467~LR~25~2440x1220~573174974652~
+Ingeideas Laser SAS~Cl. 31 #11B-4, Comuna 8, Cali, Valle del Cauca, Colombia~Cali~3.449138~-76.513997~LR~25~2440x1220~573182826101~https://ingeideaslaser.com/
+EXPERTOS CNC~Carrera 72 #10 BIS - 153, Oficina 202, Comuna 17, Cali, Valle del Cauca, Colombia~Cali~3.3925924999999997~-76.5422619~LR~25~2440x1220~576023067927~http://expertoscnc.com/
+jpg tools & tools sas~Cl. 39 #4b - 40, Esmeralda, Cali, Valle del Cauca, Colombia~Cali~3.4604244~-76.5100636~LR~25~2440x1220~576023809182~http://www.jpgtoolsmaquinariaindustrial.com/
+INGEACOL Ingeniería y Mantenimiento CNC~Cra. 35b #15-120, Acopi, Cali, Yumbo, Valle del Cauca, Colombia~Cali~3.5007870999999997~-76.50517479999999~LR~25~2440x1220~573155032193~http://www.ingeacol.com/
+Homecenter~Av Simón Bolívar, Cra. 100 #16-251, Comuna 17, Cali, Valle del Cauca, Colombia~Cali~3.3678198~-76.5271832~LR~25~2440x1220~018000127373~http://www.homecenter.com.co/
+Intaca Corte Láser~Cra. 5 #39-10, COMUNA 4, Cali, Valle del Cauca, Colombia~Cali~3.4599309999999996~-76.50928510000001~L~9~1200x900~576024890779~https://www.intaca.com.co/
+Corte Laser Metal~Cl. 31 #11B-4, Comuna 8, Cali, Valle del Cauca, Colombia~Cali~3.449138~-76.513997~L~9~1200x900~573182826101~http://www.corteslasermetal.com/
+maquina laser Colombia~Tv. 19 #19- 30, Manuel M. Buenaventura, Cali, Valle del Cauca, Colombia~Cali~3.438535~-76.524549~L~9~1200x900~573195891094~https://colorycolor.webnode.com.co/
+Láser digital impresores sede no.2~Cl. 18 #3-25, San Nicolas, Cali, Valle del Cauca, Colombia~Cali~3.4553965~-76.52742219999999~L~9~1200x900~576023087421~
+Industrias Metálicas Paz Co~Tv. 29 #17 C - 23, Comuna 8, Cali, Valle del Cauca, Colombia~Cali~3.4413695~-76.51597559999999~L~9~1200x900~573113755576~http://www.metalicaspazco.com/
+Láser Digital~Cra. 101 #19-40, Cañasgordas, Cali, Valle del Cauca, Colombia~Cali~3.3643750999999997~-76.5279692~L~9~1200x900~~https://laserdigital.com.co/contacto
+Arte en cnc~Barrio camino del medio, Cra. 44 #31A-77, María Auxiliadora, Cartagena de Indias, Bolívar, Colombia~Cartagena~10.409391~-75.5122798~LR~25~2440x1220~573126893671~
+mundo extremo CORTE Y GRABADO EN LASER~BOSQUE, Tv. 52 #21 100, Alto Bosque, Cartagena de Indias, Bolívar, Colombia~Cartagena~10.391886699999999~-75.52115239999999~L~9~1200x900~573012776797~
+Graphical Store~Manzana 78 Lote 13, Calamares, Cartagena de Indias, Bolívar, Colombia~Cartagena~10.3954656~-75.49593879999999~L~9~1200x900~573177968300~http://www.graphicalstore.com.co/
+Todoláser Cartagena~Almte. Colón, Cartagena de Indias, Bolívar, Colombia~Cartagena~10.385922299999999~-75.49549739999999~L~9~1200x900~~
+CreAny~130011, Cartagena de Indias, Bolívar, Colombia~Cartagena~10.3823016~-75.4812259~L~9~1200x900~573245966097~https://www.facebook.com/CreateAnything1/
+TOTAL LASER CARTAGENA~mz i #lote 16 3a etapa, Almte. Colón, Cartagena de Indias, Bolívar, Colombia~Cartagena~10.389263399999999~-75.4958362~L~9~1200x900~573126420006~
+CENTROCORTES~Tv. 73 #31A-46, Los Alpes, Cartagena de Indias, Bolívar, Colombia~Cartagena~10.3942576~-75.4832392~L~9~1200x900~573016362277~
+LS Creative~sector Parque residencial Los Alpes, Tv. 72 #31D-31 Mz-A Lt-5, Los Alpes, Cartagena de Indias, Bolívar, Colombia~Cartagena~10.396365900000001~-75.48309309999999~L~9~1200x900~573023232501~https://www.laurensilvacreative.com/
+Evoprint - Impresión a Gran Formato~Dg 21A #47A-28, El Bosque, Cartagena de Indias, Bolívar, Colombia~Cartagena~10.3978514~-75.520516~L~9~1200x900~573215591331~
+Digital Print Cartagena~Cl. 28 #24-22, Manga, Cartagena de Indias, Bolívar, Colombia~Cartagena~10.4107968~-75.53366609999999~L~9~1200x900~573152021440~http://www.digitalprintcartagena.com/
+HB DISEÑOS LASER.~Av. 13 # 11-12, Barrio Llano, Cúcuta, Norte de Santander, Colombia~Cúcuta~7.8842031~-72.51207509999999~L~9~1200x900~573202964801~https://www.instagram.com/hbdisenoslaser/
+Mundo Corte~Cl. 11 #3-12, San Luis, Cúcuta, Norte de Santander, Colombia~Cúcuta~7.8945099999999995~-72.4825658~LR~25~2440x1220~573043849148~http://www.mundocorte.com/
+PLOTTER Y LASER SERVICES~Av. 9 #12-54, Cúcuta, Norte de Santander, Colombia~Cúcuta~7.883545400000001~-72.5076028~L~9~1200x900~573209568440~https://instagram.com/plotterylaser?igshid=ZGUzMzM3NWJiOQ==
+Código LASER~Cl. 13 #9-31, Cúcuta, Norte de Santander, Colombia~Cúcuta~7.882889099999999~-72.5077463~L~9~1200x900~573209191357~
+Multicortes Jm~Barrio Loma Bolivar, Cúcuta, Norte de Santander, Colombia~Cúcuta~7.893608200000001~-72.50696820000002~L~9~1200x900~573166698520~
+ErrE Laser~Av. 9 #10-52, el llano, Cúcuta, Norte de Santander, Colombia~Cúcuta~7.8856266999999995~-72.50800699999999~L~9~1200x900~573242580746~
+Distriplex Cúcuta S.A.S~Cl. 4 #7-31, Barrio Loma Bolivar, Cúcuta, Norte de Santander, Colombia~Cúcuta~7.8923786~-72.50728409999999~L~9~1200x900~573143811146~https://www.distriplex.com.co/
+corte laser~Av. 9 #5-45, Barrio Loma Bolivar, Cúcuta, Norte de Santander, Colombia~Cúcuta~7.890757299999999~-72.508788~L~9~1200x900~~
+LASER - VIA CIVIL SAS - TECNOLOGIA CNC PUNTA~Detrás de la iglesia divino niño, Cl 9 #5-27, Lomitas, Villa Del Rosario, Norte de Santander, Colombia~Cúcuta~7.8564421~-72.4775904~L~9~1200x900~573012540837~
+Cnc Ciensa Laser~Cl. 11 #3-48, San Luis, Cúcuta, Norte de Santander, Colombia~Cúcuta~7.894461799999998~-72.48221430000001~L~9~1200x900~573177537795~https://www.facebook.com/Plametza-CNC-Tienda-Mecatronica-1629227510733103/
+Acriestilo~Cl. 11 #9-67, Barrio Llano, Cúcuta, Norte de Santander, Colombia~Cúcuta~7.884808800000001~-72.5084493~L~9~1200x900~573046411657~
+LASERIBAGUE ROUTER~Cra. 6 #16-52, Ibagué, Tolima, Colombia~Ibagué~4.4436962~-75.2354641~LR~25~2440x1220~573187104025~https://instagram.com/laseribague?igshid=YmMyMTA2M2Y=
+Cutter laser center~Cra. 6 #16-84, Ibagué, Tolima, Colombia~Ibagué~4.443572400000001~-75.23526749999999~L~9~1200x900~573138206360~
+LASER DIGITAL~Cl. 23 #5a-43, Ibagué, Tolima, Colombia~Ibagué~4.4422337~-75.2288258~L~9~1200x900~573224206808~
+METAL LASER IBAGUE~Cra. 2 #24-11, Ibagué, Tolima, Colombia~Ibagué~4.435947200000001~-75.2306716~L~9~1200x900~573133878568~
+Plotter & Corte Laser 3DARQ~Cra 4 Estadio con Calle 42 Edificio Santa Helena Local M1, Ibagué, Tolima, Colombia~Ibagué~4.4308116~-75.2140853~L~9~1200x900~573134951974~
+Plotter PyP~Cra. 2 #40-27, Ibagué, Tolima, Colombia~Ibagué~4.4295107~-75.2138133~L~9~1200x900~573057902308~https://sites.google.com/view/plotter-pyp/bienvenidos
+INGENIERIA DE IMPRESION 3D~Cl. 38 #9-46, Ibagué, Tolima, Colombia~Ibagué~4.4418318~-75.21423670000001~L~9~1200x900~573153518818~
+Amadeko~Cl. 79a #03A 04 Sur, Ibagué, Tolima, Colombia~Ibagué~4.4322433000000006~-75.1877164~L~9~1200x900~573245699982~https://amadeko.me/
+PLOTTER HOUSE~Cra 3C No 68-52 Arkaniza 2 casa 30, Ibagué, Tolima, Colombia~Ibagué~4.437078~-75.1913926~L~9~1200x900~573208863214~
+X Graphics~Manzana 11 Casa 17 Jordan primera etapa, Ibagué, Tolima, Colombia~Ibagué~4.4346684~-75.1991172~L~9~1200x900~573152988343~
+Andinos Corte Y Grabado Làser~Cra. 4A #2567, Ibagué, Tolima, Colombia~Ibagué~4.4377534~-75.2276524~L~9~1200x900~~
+GS LASERCUT - CORTE LASER MANIZALES~Manizales, Caldas, Colombia~Manizales~5.089848~-75.4928484~L~9~1200x900~573207426700~https://instagram.com/gs_lasercut?igshid=1oth65ga80uqj
+Lamicorte S.A.S~Calle 26 entre, Cra. 19 #y 20, Manizales, Caldas, Colombia~Manizales~5.0692238~-75.5151185~L~9~1200x900~573218805209~
+Arqlaser~Cra. 10c #47L14, Manizales, Caldas, Colombia~Manizales~5.0753997~-75.4963801~L~9~1200x900~573147382237~http://www.arqlaser.com.co/
+MultiArte Colombia~Barrio El Cable, Cl. 66 #22-56, Manizales, Caldas, Colombia~Manizales~5.0551537~-75.4845034~L~9~1200x900~573184363607~https://wa.me/message/B4C5UAGQ25XJE1
+Marqueteria Picasso~Cra. 21 #25-21, Manizales, Caldas, Colombia~Manizales~5.0685750999999994~-75.5155053~L~9~1200x900~573188373557~https://www.instagram.com/picassocolorart?igsh=MWdnZjdsdnNkbDdxNA==
+Master Cut Láser~Cl. 12 #5-58, Villamaría, Manizales, Caldas, Colombia~Manizales~5.080944~-75.5243437~L~9~1200x900~573025128703~http://mastercutlaser.com/
+Lasser Print~Cl. 65a #23b-50, Manizales, Caldas, Colombia~Manizales~5.0549158~-75.48702589999999~L~9~1200x900~573103964672~
+El Mundo Del Acrilico publicidad, corte láser Manizales~Portal de Alcázares, Cl. 4b #19C-21, Manizales, Caldas, Colombia~Manizales~5.068997899999999~-75.52790879999999~L~9~1200x900~573216305274~
+Alaser~via al magdalena Parque industrial, Vía a Maltería #km 14 Bodega 13, Manizales, Caldas, Colombia~Manizales~5.0393802~-75.42815180000001~L~9~1200x900~573117343914~http://www.alaser.co/
+3i maker diseño mecánico en Manizales~Cl. 10a #7a-28, Manizales, Caldas, Colombia~Manizales~5.077829899999999~-75.5247258~L~9~1200x900~573136490249~https://3imakertechnologie.wixsite.com/website?fbclid=IwAR1r31EKltUKcvLwPcnZQH8RFNzVFYnM16Ftu8x7rOqXfNPLkbzXluRizsY
+Dynamics Maker~Cra. 24 #58-39, Manizales, la Estrella, Caldas, Colombia~Manizales~5.0602756~-75.4900545~L~9~1200x900~573213560013~https://dynamics-maker.com/
+Deco Laser Oficial~Carrera 21 #6732 Glorieta de San Rafael Edificio Alcázar Local 04 laureles, Manizales, Caldas, Colombia~Manizales~5.0323714~-75.4606903~L~9~1200x900~573108174181~
+Laserplot~Av. Santander #60-68, Manizales, Caldas, Colombia~Manizales~5.059951~-75.4879385~L~9~1200x900~573166190414~https://ploter6068.wixsite.com/laserplot
+Decorinox~Cl 24 #13-05, Manizales, Caldas, Colombia~Manizales~5.073541~-75.5165261~L~9~1200x900~573147076527~https://www.decorinoxsas.co/
+CORTE LASER~Av. Santander, Manizales, Caldas, Colombia~Manizales~5.0618656~-75.4926765~L~9~1200x900~~
+Desarrollos 3d & laser~Cl. 96 #35b - 04, Manizales, Caldas, Colombia~Manizales~5.031866~-75.46874059999999~L~9~1200x900~573218528864~https://aunclic.com.co/business/4007
+ALCALO Corte Láser~Cra. 75 #44A 72, Laureles - Estadio, Medellín, Laureles, Medellín, Antioquia, Colombia~Medellín~6.2510816~-75.5936368~L~9~1200x900~573004165352~
+CO2CUT.3D Corte laser~Cra. 50c #90 46, Aranjuez, Medellín, Aranjuez, Medellín, Antioquia, Colombia~Medellín~6.2826824~-75.55971579999999~L~9~1200x900~573016281401~https://co2cut3d2.mitiendanube.com/
+Láser Diseños La América~Calle 37 #86A-40 050032, Cristóbal, La América, Medellín, Antioquia, Colombia~Medellín~6.2465056~-75.6097217~L~9~1200x900~573054484390~
+Mundo Láser Medellín~Mundo Laser, Cl. 49 #39-34, La Candelaria, Medellín, La Candelaria, Medellín, Antioquia, Colombia~Medellín~6.2448217999999995~-75.56039299999999~L~9~1200x900~573182045255~https://mundolasermedellin.com/
+Vm Láser S.A.S~Cl. 7 Sur #51 A 21 Loc 126 Piso 2, Guayabal, Medellín, Guayabal, Medellín, Antioquia, Colombia~Medellín~6.2022854999999995~-75.5866101~L~9~1200x900~573004212622~http://www.vmlaser.com/
+Deco Laser~Cra. 52 #45-62 local 144 El Pingüino Primer PisoMedellín, La Candelaria, Medellín, Antioquia, Colombia~Medellín~6.2465782999999995~-75.57066379999999~L~9~1200x900~573205398134~
+3D Diseño~Cl. 35 #82A - 28, Simón Bolívar, Medellín, La América, Medellín, Antioquia, Colombia~Medellín~6.2438978~-75.605081~L~9~1200x900~573128663892~http://www.3ddiseno.com/
+Gonolaser~Cl. 24 #75-37, Medellín, Belén, Medellín, Antioquia, Colombia~Medellín~6.226350999999999~-75.5964412~L~9~1200x900~573137721702~https://www.instagram.com/gonolaser/
+Laser & Arte~Cl. 30 #54-35, Guayabal, Medellín, Guayabal, Medellín, Antioquia, Colombia~Medellín~6.231573600000001~-75.578886~L~9~1200x900~576044441276~
+Corte Láser Manila~Cra. 43E #12-46, El Poblado, Medellín, El Poblado, Medellín, Antioquia, Colombia~Medellín~6.2142623~-75.5723952~L~9~1200x900~573012943996~https://m.facebook.com/lasermanila
+Decorte láser diseño 1A~Cra. 52 #60 - 25, La Candelaria, Medellín, La Candelaria, Medellín, Antioquia, Colombia~Medellín~6.259325~-75.5674051~L~9~1200x900~573158531623~https://www.instagram.com/decortelaserdiseno?igsh=MXJmdW5ocW42eDBqdw==
+Corte Laser Medellín~Cl. 54 #53-78, La Candelaria, Medellín, La Candelaria, Medellín, Antioquia, Colombia~Medellín~6.2548446~-75.5698977~L~9~1200x900~573018022223~https://cortelasermedellin.com/
+Alex corte láser~Cl. 47D #80 41, La Floresta, Medellín, La América, Medellín, Antioquia, Colombia~Medellín~6.258388999999999~-75.598337~L~9~1200x900~573206819496~
+Grupo OG~calle10 #52 a 18 Centro Integral la 10, Interior 126, Guayabal, Medellín, Guayabal, Medellín, Antioquia, Colombia~Medellín~6.2155967~-75.58263529999999~LR~25~2440x1220~576043616800~http://www.grupoog.com.co/
+Corta Laser~Cl. 24 #43F - 42, El Poblado, Medellín, El Poblado, Medellín, Antioquia, Colombia~Medellín~6.225174099999999~-75.5716291~LR~25~2440x1220~576044489648~
+Makers Medellin | Cortes CNC~Cl. 32EE #76-121, Medellín, Belén, Medellín, Antioquia, Colombia~Medellín~6.237626499999999~-75.5976193~LR~25~2440x1220~573116365197~https://makersmedellin.com/
+Condominio del mueble (cnc)~Cl 36 #88-47, Cristóbal, Medellín, La América, Medellín, Antioquia, Colombia~Medellín~6.2471248~-75.6113294~LR~25~2440x1220~573017807476~
+OG Acrilicos~Calle 10 # 52 a 18 Centro integral la 10, Interior 126, Guayabal, Medellín, Guayabal, Medellín, Antioquia, Colombia~Medellín~6.2156384~-75.5826337~LR~25~2440x1220~576043616800~https://www.ogacrilicos.com/
+Alex corte láser~Cra. 46 #47 66 local-1080, La Candelaria, Medellín, La Candelaria, Medellín, Antioquia, Colombia~Medellín~6.24656~-75.5662366~L~9~1200x900~573206819496~
+MARCA LASER~Cl. 1 Sur #50G-42, Guayabal, Medellín, Guayabal, Medellín, Antioquia, Colombia~Medellín~6.2066343999999996~-75.5835171~L~9~1200x900~573016885159~https://www.marcalaser.com.co/
+Grupo Cortex~Unidad Industrial de Belén, Cl. 29 #55 30, Guayabal, Medellín, Guayabal, Medellín, Antioquia, Colombia~Medellín~6.2290513999999995~-75.5803478~L~9~1200x900~573128898560~
+Corte Más Creativo - Servicio de corte láser~Cl. 25 #79b-09, Medellín, Belén, Medellín, Antioquia, Colombia~Medellín~6.226866299999999~-75.6010726~L~9~1200x900~573026133330~https://www.instagram.com/cortemascreativo
+Multilaser~Cra 45 El Palo #44-95, La Candelaria, Medellín, La Candelaria, Medellín, Antioquia, Colombia~Medellín~6.244022999999999~-75.5670844~L~9~1200x900~573192859332~http://www.facebook.com/multilasermedellin/
+Designart Corte Laser~Cra. 9 #26-75, Pereira, Risaralda, Colombia~Pereira~4.8136611~-75.7009836~L~9~1200x900~573153256017~
+MC Multicortes Laser Agencia de publicidad Pereira Avisos luminosos que brillan3~Cra. 4 #14-64, Pereira, Risaralda, Colombia~Pereira~4.81685~-75.69033859999999~L~9~1200x900~573118631201~https://www.instagram.com/multicortes_laser/
+Arte y láser MG~santafe 660006, Mz 3 #casa 32 piso 2, Pereira, Risaralda, Colombia~Pereira~4.800597~-75.73734259999999~L~9~1200x900~573018616372~https://www.instagram.com/arteylasermg?igsh=YmRoYW12d3I5bzUy
+Metal Cortes Risaralda~Cl. 18 #16b-09, Pereira, Risaralda, Colombia~Pereira~4.8060537~-75.6942578~L~9~1200x900~573174431932~http://metalcortes.com.co/
+Arte & Laser~Cra. 6 #26 - 70, Pereira, Risaralda, Colombia~Pereira~4.816347299999999~-75.70054979999999~L~9~1200x900~573215671925~
+Dualtronica~CC. bulevar, Cl. 16 #6-55 Loc 32, Pereira, Risaralda, Colombia~Pereira~4.8148273~-75.6915286~LR~25~2440x1220~573187295517~https://dualtronica.com/
+LUMIA Publicidad~Cl 15 #4-28, Pereira, Risaralda, Colombia~Pereira~4.8165135999999995~-75.6906334~LR~25~2440x1220~573174621556~http://lumiapublicidad.com/
+AS Laser Service~Cl. 32 #Cra 9a, Pereira, Risaralda, Colombia~Pereira~4.8143503999999995~-75.705142~L~9~1200x900~573202252526~
+GraboLáser: Grabado y Corte Láser~Cra 8 #25-02, Tunja, Boyacá, Colombia~Tunja~5.5371802~-73.3584388~L~9~1200x900~573009727383~https://www.grabolaser.org/
+Varka Studio~Av Universitaria #42a-100 Loc. 2, Tunja, Boyacá, Colombia~Tunja~5.548356000000001~-73.3463359~L~9~1200x900~573148262493~https://varkastudio.co/
+GraficArte Tunja~Cl. 19 #7-95, Tunja, Boyacá, Colombia~Tunja~5.5313598~-73.3600792~L~9~1200x900~573105875252~
+Dotar Distribuciones Integrales~Cra. 11 #16-69, Tunja, Boyacá, Colombia~Tunja~5.5298874~-73.3641249~L~9~1200x900~573203909762~
+PIXEL CENTER PLOTTER Y CORTADORA LASER~Cra. 1g #46 - 35, Tunja, Boyacá, Colombia~Tunja~5.5525153~-73.3472189~L~9~1200x900~573209589233~https://www.instagram.com/pixel_center10?igsh=OGd6ZnA1YjF0dmFl&utm_source=qr
+Plotter Center Publicidad Exterior~Cra. 14 # 22-39, Tunja, Boyacá, Colombia~Tunja~5.536724599999999~-73.3650296~L~9~1200x900~573112968994~
+Servilaser Colombia~Tv. 11 #10-84, Tunja, Boyacá, Colombia~Tunja~5.543741799999999~-73.35918029999999~L~9~1200x900~573017424540~
+Homecenter | Tunja~Av Universitaria #50 - 21, Tunja, Boyacá, Colombia~Tunja~5.5572818~-73.3455695~LR~25~2440x1220~018000127373~https://www.homecenter.com.co/homecenter-co/
+CNC Duitama~Cl. 15 #12-47, Duitama, Boyacá, Colombia~Tunja~5.8297842~-73.0354476~LR~25~2440x1220~573144392810~https://corte-cnc.muisca.co/
+Arte y Oxígeno~Cl. 22 #11-93, Tunja, Boyacá, Colombia~Tunja~5.5356276~-73.36310089999999~L~9~1200x900~573108105215~
+Zero Pixel~Plaza Real, Loc 103, Tunja, Boyacá, Colombia~Tunja~5.5342948~-73.3652573~L~9~1200x900~573125773528~
+Centro Digital Tunja~Carrera 10 #20-82 Centro Comercial El Cid, Loc 106, Tunja, Boyacá, Colombia~Tunja~5.5338784~-73.3616306~L~9~1200x900~573138831204~https://instagram.com/centrodigitaltunja?igshid=1oh1z0c849u4y
+Acrilaser Publicidad Tunja~Cl. 47b, Tunja, Boyacá, Colombia~Tunja~5.5530781~-73.3454381~L~9~1200x900~573104194096~
+Explotarq~Cra. 2ª B #47-78, Tunja, Boyacá, Colombia~Tunja~5.554884899999999~-73.3474799~L~9~1200x900~573202583010~
+estudio gráfico tunja~Cra. 15 #24-65, Tunja, Boyacá, Colombia~Tunja~5.538831~-73.3655239~L~9~1200x900~573175019814~
+El Cid~Cra. 10 #20-82 Int. 123, Tunja, Boyacá, Colombia~Tunja~5.533636899999999~-73.3617215~L~9~1200x900~~
+Multiservicios VarQui~Xativilla, Calle 14 A #2-33 este, Tunja, Boyacá, Colombia~Tunja~5.5209212~-73.35376939999999~L~9~1200x900~573206129040~
 </script>
 
 <div id="shopsDlg" class="wl shop" role="dialog" aria-modal="true" aria-labelledby="shopsTitle" hidden>
   <div class="wlCard">
     <button type="button" class="dx" aria-label="Cerrar">✕</button>
     <h2 id="shopsTitle">Talleres de Corte</h2>
-    <p class="tlNota">Posibles aliados de SAMBLE LAB en Bogotá y alrededores. <b>Aún faltan acuerdos:</b> confirma servicios, grosores y precios con cada taller.</p>
+    <p class="tlNota">Posibles aliados de SAMBLE LAB en varias ciudades de Colombia. <b>Aún faltan acuerdos</b> y los grosores y mesas son de referencia: confirma servicios, medidas y precios con cada taller.</p>
     <div id="tlDiseno" hidden><label class="chk"><input type="checkbox" id="tlSoloDiseno"><span id="tlDisenoTxt"></span></label></div>
     <div class="tlFiltros">
       <input type="search" id="tlBuscar" placeholder="Buscar taller o barrio…" aria-label="Buscar taller o barrio">
+      <select id="tlCiudad" aria-label="Ciudad"><option value="">Todas las ciudades</option></select>
       <select id="tlServicio" aria-label="Servicio"><option value="">Todos los servicios</option><option value="L">Corte láser</option><option value="R">Router CNC</option><option value="C">Carpintería / armado</option></select>
       <select id="tlEspesor" aria-label="Grosor que debe cortar"><option value="0">Cualquier grosor</option><option value="9">Corta 9 mm o más</option><option value="12">Corta 12 mm o más</option><option value="18">Corta 18 mm o más</option><option value="25">Corta 25 mm o más</option></select>
       <button type="button" class="btn small" id="tlCerca">Cerca de mí</button>
@@ -1058,7 +1222,7 @@ efe-design.web.app~Bosque popular~Bogotá~4.674595~-74.100503~L~12~1200x800~5731
     ['vcargar',  '#varList [data-a="load"]', 'Abrir variante', 'Carga las medidas que guardaste.'],
     ['vborrar',  '#varList [data-a="del"]', 'Borrar variante', 'Elimina estas medidas guardadas. No se puede deshacer.'],
     ['comprar',  '#addCart, #addCart2', 'Agregar al carrito', 'Guarda este objeto con las medidas y el material que escogiste. Los planos se descargan después del pago.'],
-    ['costo',    '#fabBox summary', 'Costo de fabricación', 'Cuánto costaría, aproximadamente, comprar el material y cortarlo en un taller. Pulsa para ver el detalle.'],
+    ['costo',    '#fabBox summary', 'Costo de fabricación', 'Cuánto costaría, aproximadamente, el material, el corte y la ganancia del taller. Pulsa para ver el detalle.'],
     ['talleres', '#shopsOpen', 'Talleres de Corte', 'Mapa de talleres de corte láser, CNC y carpintería para fabricar tus piezas.'],
     ['servicio', '#helpOpen, #helpOpen2', 'Servicio al cliente', 'Preguntas frecuentes, correo de atención y radicación de peticiones, quejas o reclamos.'],
     ['talleresd','#fabTalleres', 'Talleres para tu diseño', 'Muestra los talleres que, según sus datos, pueden cortar este material, grosor y tamaño de piezas.'],
@@ -3842,6 +4006,7 @@ const PRECIO_POR_CATEGORIA = { objetos:12000, lamparas:18000, mesas:30000, silla
    Son orientativas: pide cotización. Los grosores marcados en «estimados» no tienen precio publicado. */
 const COSTOS = {
   desperdicio:1.15, separacion:6, curvas:1.7,                       // pérdida de material, espacio entre piezas (mm) y tope para piezas curvas
+  ganancia:0.30,                                                    // v5: recargo del taller sobre material + corte. PROVISIONAL: cambiar con cotizaciones reales
   tableros:{                                                        // hoja en mm · precio por hoja completa según grosor
     mdf:    { hoja:[1830,2440], precios:[[3,32000],[4,59900],[5.5,66000],[6,68000],[9,73900],[12,114900],[15,120000],[18,170000],[25,236000]], estimados:[3,5.5,6,25] },
     triplex:{ hoja:[1220,2440], precios:[[3.2,39500],[4,55000],[6,78900],[9,109900],[12,120000],[15,145900],[18,159900],[25,222000]], estimados:[4,25] },
@@ -3870,8 +4035,10 @@ function costoFabricacion(parts, material, T){
   const minutos = (laser ? corte/interpolar(m.velocidad, T)/60 : corte*Math.ceil(T/m.pasada - 0.05)/m.avance) * m.recorridos;
   const valorCorte = Math.max(m.minimo, minutos*m.porMinuto), redondo = v => Math.round(v/100)*100;
   return { metodo:laser ? 'láser' : 'CNC', metros:corte/1000, minutos, minimo:minutos*m.porMinuto < m.minimo, area, hojas:Math.max(1, Math.ceil(area/hoja - 0.02)), precioHoja, hojaMm:t.hoja,
-    material:redondo(madera), corte:redondo(valorCorte), total:redondo(madera) + redondo(valorCorte), estimado:t.estimados.includes(T) || !t.precios.some(p => p[0]===T) };
+    material:redondo(madera), corte:redondo(valorCorte), ganancia:redondo((redondo(madera) + redondo(valorCorte))*COSTOS.ganancia),
+    get total(){ return this.material + this.corte + this.ganancia; }, estimado:t.estimados.includes(T) || !t.precios.some(p => p[0]===T) };
 }
+const porcentajeTaller = () => `${Math.round(COSTOS.ganancia*100)} %`;
 const CUENTA_PRUEBA = { usuario:'usuario', clave:'usuario', nombre:'Usuario de prueba' };       // pedida por el equipo para las pruebas
 const memoria = {};
 const leerDato = (k, vacio) => { try { const t = localStorage.getItem('samble_v5_' + k); return t === null ? (memoria[k] ?? vacio) : JSON.parse(t); } catch(e){ return memoria[k] ?? vacio; } };
@@ -3883,9 +4050,10 @@ function pintarCosto(){
   const c = costoFabricacion(state.parts, P.material, +P.espesor), m = MATERIALES[P.material], n1 = v => v.toFixed(1).replace('.', ',');
   $('fabTotal').textContent = '≈ ' + pesos(c.total);
   $('fabDetalle').innerHTML = `<dl><dt>Material: ${n1(c.area)} m² de ${html(m.corto)} ${String(P.espesor).replace('.', ',')} mm</dt><dd>${pesos(c.material)}</dd>
-    <dt>Corte ${c.metodo}: ${n1(c.metros)} m, unos ${Math.ceil(c.minutos)} min${c.minimo ? ' (se cobra el mínimo)' : ''}</dt><dd>${pesos(c.corte)}</dd></dl>
+    <dt>Corte ${c.metodo}: ${n1(c.metros)} m, unos ${Math.ceil(c.minutos)} min${c.minimo ? ' (se cobra el mínimo)' : ''}</dt><dd>${pesos(c.corte)}</dd>
+    <dt>Ganancia del taller: ${porcentajeTaller()} sobre material y corte (provisional)</dt><dd>${pesos(c.ganancia)}</dd></dl>
     <p>Si el taller cobra hojas completas: ${hojasTexto(c)}</p>
-    <p>Referencias de Colombia, noviembre de 2026${c.estimado ? '; <b>este grosor tiene precio estimado</b>' : ''}. No incluye acabados, enchape de cantos, transporte ni armado. Pide cotización.</p>`;
+    <p>Referencias de Colombia, noviembre de 2026${c.estimado ? '; <b>este grosor tiene precio estimado</b>' : ''}. El porcentaje del taller es un supuesto mientras hay cotizaciones reales. Tú armas el mueble: las piezas encajan sin herrajes. No incluye acabados ni pintura, enchape de cantos, transporte ni IVA${state.def.id === 'lampara-gotas' ? ', ni el portalámparas, el cable y el bombillo' : ''}. Pide cotización.</p>`;
 }
 
 /* con varios diseños de tablero se necesita al menos una hoja de cada uno */
@@ -3965,6 +4133,11 @@ async function descargarPlanos(item, tipo){
     else await download(nombre + g.sufijo + '.svg', toSVG(puestas, lay.sheetW, lay.sheetH, o), 'image/svg+xml');
   }
 }
+/* se recalcula con las tarifas de hoy: lo guardado en el carrito o en una compra puede ser anterior */
+function fabricacionActual(item){
+  const def = REG.get(item.objId); if (!def) return item.fab;
+  return costoFabricacion(def.build(Object.assign({}, item.params, item.hoja)).parts, item.params.material, +item.params.espesor).total;
+}
 function resumenItem(item){
   const def = REG.get(item.objId), m = MATERIALES[item.params.material], coma = v => String(v).replace('.', ',');
   const filas = def ? def.schema.filter(s => !SOLO_VISTA.includes(s.id)).map(s => { let v = item.params[s.id];
@@ -3972,7 +4145,7 @@ function resumenItem(item){
     return `<dt>${html(s.label || s.group || s.id)}</dt><dd>${html(v)}</dd>`; }).join('') : '';
   return `<p class="itMeta">${item.dims.map(coma).join(' × ')} mm · ${html(m ? m.corto : item.params.material)} ${coma(item.params.espesor)} mm · ${item.piezas} piezas</p>
     ${item.color ? `<p class="itMeta">Color: ${html(item.color)}</p>` : ''}
-    ${item.fab ? `<p class="itMeta">Fabricarlo en un taller: ≈ ${pesos(item.fab)} (material y corte, no incluido en el pago)</p>` : ''}
+    ${item.fab ? `<p class="itMeta">Fabricarlo en un taller: ≈ ${pesos(fabricacionActual(item))} (material, corte y ganancia del taller; no incluido en el pago)</p>` : ''}
     ${item.cabe ? '' : '<p class="itWarn">Necesita más de una plancha.</p>'}
     ${item.params.personalizado ? '<p class="itWarn">Grosor personalizado: verifica con tu proveedor de corte.</p>' : ''}
     <details><summary>Ver las medidas escogidas</summary><dl>${filas}</dl></details>`;
@@ -4121,16 +4294,24 @@ usuarios().then(pintarBarra);
    ===================================================================== */
 const SERVICIOS = { L:{ nombre:'Corte láser', color:'#ffb347' }, R:{ nombre:'Router CNC', color:'#6ec6ff' }, C:{ nombre:'Carpintería / armado', color:'#7ddc9a' } };
 const TALLERES = $('datosTalleres').textContent.trim().split('\n').map((linea, id) => {
-  const [nombre, direccion, ciudad, lat, lng, servicio, max, mesa, whatsapp = ''] = linea.trim().split('~');
-  return { id, nombre, direccion, ciudad, lat:+lat, lng:+lng, servicio, max:+max, mesa, whatsapp };
-}).filter(t => t.nombre !== 'efe-design.web.app' && isFinite(t.lat) && isFinite(t.lng));      // las dos fichas de prueba no se muestran
+  const [nombre, direccion, ciudad, lat, lng, servicios, max, mesa, whatsapp = '', web = ''] = linea.trim().split('~');
+  return { id, nombre, direccion, ciudad, lat:+lat, lng:+lng, servicios, max:+max, mesa, whatsapp, web };
+}).filter(t => isFinite(t.lat) && isFinite(t.lng));
 const sinTildes = t => String(t).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const nombresServicio = t => [...t.servicios].map(s => SERVICIOS[s].nombre).join(' · ');
+const colorTaller = t => SERVICIOS[['R','L','C'].find(s => t.servicios.includes(s))].color;      // en el mapa manda el CNC
+/* v5: filtro por ciudad, armado con las ciudades que traen los datos */
+(() => {
+  const cuenta = {}; for (const t of TALLERES) cuenta[t.ciudad] = (cuenta[t.ciudad] || 0) + 1;
+  $('tlCiudad').innerHTML = `<option value="">Todas las ciudades (${Object.keys(cuenta).length})</option>`
+    + Object.keys(cuenta).sort((a, b) => a.localeCompare(b, 'es')).map(c => `<option value="${html(c)}">${html(c)} (${cuenta[c]})</option>`).join('');
+})();
 let mapaT = null, capaT = null, marcas = new Map(), miLugar = null, disenoT = null, leafletP = null;
 
 /* ¿el taller puede cortar el diseño abierto? láser para MDF y triplex hasta 12 mm; CNC para lo demás */
 function puedeCortar(t, d){
   if (!d) return true;
-  if (d.laser ? t.servicio !== 'L' : t.servicio === 'L') return false;
+  if (!(d.laser ? /L/ : /[RC]/).test(t.servicios)) return false;
   if (t.max + 0.01 < d.T) return false;
   const m = t.mesa.match(/^(\d+)x(\d+)$/); if (!m) return true;                          // «Taller completo»: sin mesa declarada
   const [corto, largo] = [+m[1], +m[2]].sort((a,b) => a-b);
@@ -4145,15 +4326,16 @@ function disenoActual(){
 const km = (a, b) => { const r = x => x*Math.PI/180, h = Math.sin(r(b.lat-a.lat)/2)**2 + Math.cos(r(a.lat))*Math.cos(r(b.lat))*Math.sin(r(b.lng-a.lng)/2)**2; return 12742*Math.asin(Math.sqrt(h)); };
 function contacto(t){
   if (!t.whatsapp) return '<span>Sin teléfono registrado</span>';
+  if (t.whatsapp.startsWith('01800')) return `<a href="tel:${t.whatsapp}">Línea gratuita ${t.whatsapp.slice(0,2)} ${t.whatsapp.slice(2,6)} ${t.whatsapp.slice(6)}</a>`;
   if (t.whatsapp.startsWith('5760')){ const n = t.whatsapp.slice(2); return `<a href="tel:+${t.whatsapp}">Teléfono fijo ${n.slice(0,3)} ${n.slice(3,6)} ${n.slice(6)}</a>`; }
   const d = disenoT, texto = `Hola ${t.nombre}, encontré su taller en SAMBLE LAB y quiero cotizar el corte ${d ? `de: ${d.nombre} en ${d.material} de ${String(d.T).replace('.', ',')} mm (${d.piezas} piezas, planos DXF)` : 'de un mueble con planos DXF'}.${d && d.color ? ` Color deseado: ${d.color}.` : ''}`;
   return `<a class="wa" href="https://wa.me/${encodeURIComponent(t.whatsapp)}?text=${encodeURIComponent(texto)}" target="_blank" rel="noopener noreferrer">Cotizar por WhatsApp</a>`;
 }
 function filtrarTalleres(){
-  const q = sinTildes($('tlBuscar').value.trim()), s = $('tlServicio').value, e = +$('tlEspesor').value, d = !$('tlDiseno').hidden && $('tlSoloDiseno').checked ? disenoT : null;
-  const l = TALLERES.filter(t => (!q || sinTildes(t.nombre + ' ' + t.direccion + ' ' + t.ciudad).includes(q)) && (!s || t.servicio === s) && t.max >= e && puedeCortar(t, d));
+  const q = sinTildes($('tlBuscar').value.trim()), c = $('tlCiudad').value, s = $('tlServicio').value, e = +$('tlEspesor').value, d = !$('tlDiseno').hidden && $('tlSoloDiseno').checked ? disenoT : null;
+  const l = TALLERES.filter(t => (!q || sinTildes(t.nombre + ' ' + t.direccion + ' ' + t.ciudad).includes(q)) && (!c || t.ciudad === c) && (!s || t.servicios.includes(s)) && t.max >= e && puedeCortar(t, d));
   if (miLugar) l.sort((a, b) => km(miLugar, a) - km(miLugar, b));
-  else if (d) l.sort((a, b) => (a.servicio === 'C') - (b.servicio === 'C'));            // primero los de máquina
+  else if (d) l.sort((a, b) => (a.servicios === 'C') - (b.servicios === 'C'));          // primero los de máquina
   return l;
 }
 function pintarTalleres(encuadrar = true){
@@ -4161,16 +4343,16 @@ function pintarTalleres(encuadrar = true){
   $('tlEstado').textContent = `${l.length} de ${TALLERES.length} talleres${miLugar ? ' · ordenados por cercanía' : ''}`;
   $('tlLista').innerHTML = l.length ? l.map(t => `<li class="tl" data-id="${t.id}">
       <h4><button type="button">${html(t.nombre)}</button></h4><p>${html(t.direccion)}${miLugar ? ` · <b>a ${km(miLugar, t).toFixed(1).replace('.', ',')} km</b>` : ''}</p>
-      <div class="tlTags"><span class="srv" style="--c:${SERVICIOS[t.servicio].color}">${SERVICIOS[t.servicio].nombre}</span><span>Hasta ${t.max} mm</span><span>${html(/^\d/.test(t.mesa) ? 'Mesa ' + t.mesa.replace('x', ' × ') + ' mm' : t.mesa)}</span>
-        ${d && t.servicio === 'C' ? '<span>Confirma que tenga CNC</span>' : ''}</div>
-      <div class="tlAcc">${contacto(t)}<a href="https://www.google.com/maps/search/?api=1&query=${t.lat},${t.lng}" target="_blank" rel="noopener noreferrer">Cómo llegar</a></div></li>`).join('')
+      <div class="tlTags">${[...t.servicios].map(s => `<span class="srv" style="--c:${SERVICIOS[s].color}">${SERVICIOS[s].nombre}</span>`).join('')}<span class="tlMax">Hasta ${t.max} mm</span><span class="tlMesa">${html(/^\d/.test(t.mesa) ? 'Mesa ' + t.mesa.replace('x', ' × ') + ' mm' : t.mesa)}</span>
+        ${d && !disenoT.laser && !t.servicios.includes('R') ? '<span>Confirma que tenga CNC</span>' : ''}</div>
+      <div class="tlAcc">${contacto(t)}<a href="https://www.google.com/maps/search/?api=1&query=${t.lat},${t.lng}" target="_blank" rel="noopener noreferrer">Cómo llegar</a>${/^https?:\/\//.test(t.web) ? `<a href="${html(t.web)}" target="_blank" rel="noopener noreferrer">Sitio web</a>` : ''}</div></li>`).join('')
     : '<li class="vacio">Ningún taller cumple con estos filtros. Prueba con otro grosor o servicio, o quita la casilla de tu diseño.</li>';
   $('tlLista').querySelectorAll('.tl').forEach(li => li.onclick = e => { if (!e.target.closest('a')) elegirTaller(+li.dataset.id); });
   if (!mapaT) return;
   capaT.clearLayers(); marcas = new Map();
   for (const t of l){
-    const m = window.L.circleMarker([t.lat, t.lng], { radius:7, color:'#0d0e10', weight:2, fillColor:SERVICIOS[t.servicio].color, fillOpacity:0.95 })
-      .bindPopup(`<b>${html(t.nombre)}</b>${SERVICIOS[t.servicio].nombre} · hasta ${t.max} mm<br>${html(t.direccion)}`);
+    const m = window.L.circleMarker([t.lat, t.lng], { radius:7, color:'#0d0e10', weight:2, fillColor:colorTaller(t), fillOpacity:0.95 })
+      .bindPopup(`<b>${html(t.nombre)}</b>${nombresServicio(t)} · hasta ${t.max} mm<br>${html(t.direccion)}`);
     m.on('click', () => elegirTaller(t.id, true)); m.addTo(capaT); marcas.set(t.id, m);
   }
   if (miLugar) window.L.circleMarker([miLugar.lat, miLugar.lng], { radius:8, color:'#fff', weight:3, fillColor:'#2f6bff', fillOpacity:1 }).bindPopup('Tu ubicación').addTo(capaT);
@@ -4214,7 +4396,7 @@ async function abrirTalleres(conDiseno){
 $('shopsOpen').onclick = () => abrirTalleres(false);
 $('fabTalleres').onclick = () => abrirTalleres(true);
 $('tlBuscar').oninput = () => pintarTalleres();
-$('tlServicio').onchange = $('tlEspesor').onchange = $('tlSoloDiseno').onchange = () => pintarTalleres();
+$('tlCiudad').onchange = $('tlServicio').onchange = $('tlEspesor').onchange = $('tlSoloDiseno').onchange = () => pintarTalleres();
 $('tlCerca').onclick = () => {
   if (!navigator.geolocation){ $('tlEstado').textContent = 'Este navegador no permite obtener la ubicación.'; return; }
   $('tlEstado').textContent = 'Buscando tu ubicación…';
@@ -4254,7 +4436,7 @@ const SV_TEMAS = [
     ['¿Qué le entrego al taller?', 'El archivo DXF (o SVG) y el material con su grosor. Antes de cortar todo, pide una prueba pequeña para confirmar que las ranuras encajan.'],
     ['¿Corte láser o CNC?', 'El MDF y el triplex de hasta 12 mm se pueden cortar con láser. El Madecor, el pino y los tableros de más de 12 mm van en CNC o sierra.'],
     ['¿Los talleres del mapa son aliados?', 'Todavía son posibles aliados. Confirma con cada uno sus servicios, grosores y precios.'],
-    ['¿Cuánto cuesta fabricarlo?', 'Debajo del precio está «Fabricarlo en un taller», con un estimado de material y corte. No incluye acabados, enchape, transporte ni armado.'] ] },
+    ['¿Cuánto cuesta fabricarlo?', 'Debajo del precio está «Fabricarlo en un taller», con un estimado de material, corte y una ganancia provisional del taller. Tú armas el mueble. No incluye acabados, pintura, enchape, transporte ni IVA: pide cotización.'] ] },
   { id:'armado', nombre:'Armado y cámara', preguntas:[
     ['¿Cómo me guía el armado?', 'En «Asistente AR» sigue cada paso y pulsa «Encajé ✓» cuando pongas la pieza. Puedes practicar en «Mesa virtual».'],
     ['La cámara no abre', 'Dale permiso en el navegador. Si la aplicación está publicada en internet, necesita una dirección segura (https). Mientras tanto usa «Mesa virtual».'],
@@ -4264,7 +4446,7 @@ const SV_TEMAS = [
     ['¿Dónde quedan mis datos?', 'En este navegador: cuenta, carrito, compras, variantes y solicitudes. Si borras los datos del navegador o cambias de equipo, se pierden.'],
     ['Olvidé mi clave', 'Esta versión no puede recuperarla. Crea otra cuenta o usa la cuenta de prueba.'],
     ['¿Me pedirán claves o datos del banco?', 'No. Nunca envíes claves, números de tarjeta ni documentos por correo o WhatsApp.'],
-    ['¿Qué sale de la aplicación hacia internet?', 'Las tipografías, las librerías y el mapa (OpenStreetMap o Esri) se descargan de internet. Los enlaces de WhatsApp y «Cómo llegar» abren esos servicios.'] ] },
+    ['¿Qué sale de la aplicación hacia internet?', 'Las tipografías, las librerías y el mapa (OpenStreetMap o Esri) se descargan de internet. Los enlaces de WhatsApp, «Cómo llegar» y «Sitio web» abren esos servicios o la página del taller.'] ] },
   { id:'asistencia', nombre:'Asistencia técnica online' },          // solo anunciada: aún no hay correo ni plataforma
   { id:'escribir', nombre:'Escríbenos (PQR)' },
   { id:'solicitudes', nombre:'Mis solicitudes' },
